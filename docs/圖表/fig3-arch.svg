@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b5a45"/></marker>
+  </defs>
+  <rect width="980" height="520" fill="#f6efe2"/>
+  <text x="490" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#3d3226">WanderNote 系統架構</text>
+  <text x="490" y="62" text-anchor="middle" font-size="13" fill="#8a7658">收藏庫負責查證與打包，網站是純靜態，沒有後端</text>
+
+  <!-- left zone -->
+  <rect x="30" y="85" width="310" height="340" rx="20" fill="#fffdf7" stroke="#8aa56b" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="50" y="112" font-size="15" font-weight="700" fill="#2f4a1f">旅遊收藏庫（Claude Code 維護）</text>
+
+  <rect x="55" y="130" width="260" height="75" rx="12" fill="#fff8ea" stroke="#c9b48c" stroke-width="2"/>
+  <text x="185" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#3d3226">規則檔</text>
+  <text x="185" y="180" text-anchor="middle" font-size="12" fill="#3d3226">CLAUDE.md、rules/、快捷指令</text>
+  <text x="185" y="197" text-anchor="middle" font-size="11" fill="#8a7658">讓 AI 每次照同一套流程做事</text>
+
+  <rect x="55" y="225" width="260" height="75" rx="12" fill="#e4efd9" stroke="#8aa56b" stroke-width="2"/>
+  <text x="185" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="#2f4a1f">LLM Wiki</text>
+  <text x="185" y="275" text-anchor="middle" font-size="12" fill="#2f4a1f">Markdown＋YAML，一頁一事實</text>
+  <text x="185" y="292" text-anchor="middle" font-size="11" fill="#58703f">景點、車站、路段、住宿、行程</text>
+
+  <rect x="55" y="320" width="260" height="75" rx="12" fill="#e8f0f7" stroke="#7d9bb5" stroke-width="2"/>
+  <text x="185" y="348" text-anchor="middle" font-size="14" font-weight="700" fill="#24415a">Python 檢查與建置</text>
+  <text x="185" y="370" text-anchor="middle" font-size="12" fill="#24415a">lint、索引、行程時間檢查</text>
+  <text x="185" y="387" text-anchor="middle" font-size="11" fill="#4a6a85">結構與參照由程式驗證</text>
+
+  <path d="M185 205 V223" stroke="#6b5a45" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M185 300 V318" stroke="#6b5a45" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <!-- middle -->
+  <rect x="385" y="205" width="130" height="95" rx="14" fill="#efe6d3" stroke="#c9b48c" stroke-width="2"/>
+  <text x="450" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#3d3226">ZIP 資料包</text>
+  <text x="450" y="260" text-anchor="middle" font-size="12" fill="#3d3226">景點包 1 包</text>
+  <text x="450" y="278" text-anchor="middle" font-size="12" fill="#3d3226">行程包多包</text>
+  <path d="M340 252 H383" stroke="#6b5a45" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M515 252 H558" stroke="#6b5a45" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="450" y="322" text-anchor="middle" font-size="11" fill="#8a7658">設定頁匯入</text>
+  <text x="450" y="338" text-anchor="middle" font-size="11" fill="#8a7658">檢查格式、版本、SHA-256</text>
+
+  <!-- right zone -->
+  <rect x="560" y="85" width="390" height="340" rx="20" fill="#fffdf7" stroke="#c9b48c" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="580" y="112" font-size="15" font-weight="700" fill="#3d3226">網站（純靜態，瀏覽器內執行）</text>
+
+  <rect x="585" y="130" width="340" height="62" rx="12" fill="#efe6d3" stroke="#c9b48c" stroke-width="2"/>
+  <text x="755" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#3d3226">IndexedDB 旅遊資料庫</text>
+  <text x="755" y="177" text-anchor="middle" font-size="12" fill="#3d3226">另用 localStorage 存收藏、設定、足跡</text>
+
+  <rect x="585" y="217" width="340" height="62" rx="12" fill="#e8f0f7" stroke="#7d9bb5" stroke-width="2"/>
+  <text x="755" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="#24415a">檢索與問答流程</text>
+  <text x="755" y="264" text-anchor="middle" font-size="12" fill="#24415a">BM25、拒答判斷、引用檢查</text>
+
+  <rect x="585" y="304" width="340" height="95" rx="12" fill="#fff8ea" stroke="#c9b48c" stroke-width="2"/>
+  <text x="755" y="331" text-anchor="middle" font-size="14" font-weight="700" fill="#3d3226">前端畫面（原生 HTML／CSS／JS）</text>
+  <text x="755" y="353" text-anchor="middle" font-size="12" fill="#3d3226">日本地圖、景點收藏、行程、AI 旅遊助手</text>
+  <text x="755" y="371" text-anchor="middle" font-size="12" fill="#3d3226">旅行足跡、明信片、設定</text>
+
+  <path d="M755 192 V215" stroke="#6b5a45" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M755 279 V302" stroke="#6b5a45" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <!-- external -->
+  <rect x="585" y="452" width="160" height="50" rx="12" fill="#f7e6dc" stroke="#c98a6b" stroke-width="2"/>
+  <text x="665" y="474" text-anchor="middle" font-size="13" font-weight="700" fill="#6a3418">Groq API</text>
+  <text x="665" y="492" text-anchor="middle" font-size="11" fill="#6a3418">使用者自備金鑰</text>
+  <rect x="765" y="452" width="160" height="50" rx="12" fill="#f7e6dc" stroke="#c98a6b" stroke-width="2"/>
+  <text x="845" y="474" text-anchor="middle" font-size="13" font-weight="700" fill="#6a3418">OpenStreetMap</text>
+  <text x="845" y="492" text-anchor="middle" font-size="11" fill="#6a3418">查收藏景點的縣市</text>
+  <path d="M665 399 V450" stroke="#6b5a45" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M845 399 V450" stroke="#6b5a45" stroke-width="2" fill="none" marker-end="url(#a)"/>
+
+  <!-- return -->
+  <path d="M585 350 H450 V455 H185 V427" stroke="#6b5a45" stroke-width="2" fill="none" stroke-dasharray="7 5" marker-end="url(#a)"/>
+  <text x="318" y="476" text-anchor="middle" font-size="12" fill="#6b5a45">回流：景點收藏匯出 CSV，</text>
+  <text x="318" y="494" text-anchor="middle" font-size="12" fill="#6b5a45">交給收藏庫查證</text>
+</svg>

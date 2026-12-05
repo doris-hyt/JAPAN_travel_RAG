@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" width="980" height="380" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b5a45"/></marker>
+  </defs>
+  <rect width="980" height="380" fill="#f6efe2"/>
+  <text x="490" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#3d3226">AI 旅遊助手的問答流程</text>
+  <text x="490" y="62" text-anchor="middle" font-size="13" fill="#8a7658">程式在 AI 前後各把一道關，沒資料時不讓 AI 自己填答案</text>
+
+  <rect x="30" y="90" width="130" height="110" rx="14" fill="#fff8ea" stroke="#c9b48c" stroke-width="2"/>
+  <text x="95" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#3d3226">使用者提問</text>
+  <text x="95" y="150" text-anchor="middle" font-size="12" fill="#3d3226">景點、交通、</text>
+  <text x="95" y="168" text-anchor="middle" font-size="12" fill="#3d3226">指定日期的行程</text>
+
+  <rect x="190" y="90" width="180" height="110" rx="14" fill="#e8f0f7" stroke="#7d9bb5" stroke-width="2"/>
+  <text x="280" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#24415a">程式：檢索</text>
+  <text x="280" y="146" text-anchor="middle" font-size="12" fill="#24415a">BM25 檢索</text>
+  <text x="280" y="164" text-anchor="middle" font-size="12" fill="#24415a">交通題路段精確比對</text>
+  <text x="280" y="182" text-anchor="middle" font-size="12" fill="#24415a">判斷有沒有資料</text>
+
+  <rect x="400" y="90" width="180" height="110" rx="14" fill="#f7e6dc" stroke="#c98a6b" stroke-width="2"/>
+  <text x="490" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#6a3418">AI：白話回答</text>
+  <text x="490" y="146" text-anchor="middle" font-size="12" fill="#6a3418">有資料才呼叫</text>
+  <text x="490" y="164" text-anchor="middle" font-size="12" fill="#6a3418">只能用檢索到的內容</text>
+  <text x="490" y="182" text-anchor="middle" font-size="12" fill="#6a3418">證據弱時照實說</text>
+
+  <rect x="610" y="90" width="180" height="110" rx="14" fill="#e8f0f7" stroke="#7d9bb5" stroke-width="2"/>
+  <text x="700" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#24415a">程式：檢查</text>
+  <text x="700" y="146" text-anchor="middle" font-size="12" fill="#24415a">引用編號是否正確</text>
+  <text x="700" y="164" text-anchor="middle" font-size="12" fill="#24415a">擋編造的店名與形容</text>
+  <text x="700" y="182" text-anchor="middle" font-size="12" fill="#24415a">補上漏標的出處</text>
+
+  <rect x="820" y="90" width="130" height="110" rx="14" fill="#e4efd9" stroke="#8aa56b" stroke-width="2"/>
+  <text x="885" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#2f4a1f">回答</text>
+  <text x="885" y="150" text-anchor="middle" font-size="12" fill="#2f4a1f">＋來源連結</text>
+  <text x="885" y="168" text-anchor="middle" font-size="12" fill="#2f4a1f">＋資料日期</text>
+  <text x="885" y="186" text-anchor="middle" font-size="12" fill="#2f4a1f">＋行前再確認</text>
+
+  <path d="M160 145 H188" stroke="#6b5a45" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M370 145 H398" stroke="#6b5a45" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M580 145 H608" stroke="#6b5a45" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M790 145 H818" stroke="#6b5a45" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+
+  <path d="M280 200 V258" stroke="#b5482f" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="296" y="234" font-size="12" fill="#b5482f">沒資料、超出範圍、景點未查證</text>
+  <rect x="140" y="260" width="280" height="70" rx="14" fill="#f9e1dc" stroke="#c97b6b" stroke-width="2"/>
+  <text x="280" y="290" text-anchor="middle" font-size="14" font-weight="700" fill="#7a2b1b">直接回「沒有資料」</text>
+  <text x="280" y="312" text-anchor="middle" font-size="12" fill="#7a2b1b">不呼叫 AI，所以不會亂答</text>
+</svg>

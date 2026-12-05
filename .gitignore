@@ -39,5 +39,10 @@ travel-spots-dataset/inbox/
 travel-spots-dataset/raw/
 travel-spots-dataset/slides/
 
-# 公開倉庫不放：期末報告
-docs/
+# 公開倉庫不放：期末報告與影片腳本（docs 只留教學、規格、圖）
+docs/*
+!docs/concept.svg
+!docs/圖表/
+!docs/網站使用.md
+!docs/資料集建置.md
+!docs/規格文件.md

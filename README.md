@@ -35,7 +35,7 @@ WanderNote 是一個以日本旅遊為主的靜態網站。你可以在地圖上
 專案/
 ├── README.md、AGENTS.md、CLAUDE.md、DEVELOPMENT.md
 ├── .claude/commands/        快捷指令
-├── docs/                    使用文件、規格、期末報告、概念圖
+├── docs/                    使用文件、規格、概念圖
 ├── *.html、assets/、data/、prompts/、scripts/、exports/   【網站】
 │   ├── assets/（theme.css、img/、js/、js/pages/）
 │   └── data/（plans/、samples/、rag/chunks.json）
@@ -147,5 +147,4 @@ npm run db:test
 ```
 
 - [規格文件](docs/規格文件.md)
-- [期末專案報告與示範流程](docs/期末專案報告.md)
 
