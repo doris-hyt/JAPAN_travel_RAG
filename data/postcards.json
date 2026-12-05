@@ -1,0 +1,6 @@
+[
+  { "id": "postcard-1", "region": "神奈川", "title": "江島神社邊津宮", "alt": "明信片：小柴在江島神社邊津宮前",
+    "file": "./assets/img/postcard-1-s.jpg", "full": "./assets/img/postcard-1.jpg", "download": "江島神社邊津宮-明信片.jpg" },
+  { "id": "postcard-3", "region": "東京", "title": "Day 3 SHIBUYA SKY", "alt": "明信片：小柴在 SHIBUYA SKY 拍夕陽",
+    "file": "./assets/img/postcard-3-s.jpg", "full": "./assets/img/postcard-3.jpg", "download": "Day3-SHIBUYA-SKY.jpg" }
+]

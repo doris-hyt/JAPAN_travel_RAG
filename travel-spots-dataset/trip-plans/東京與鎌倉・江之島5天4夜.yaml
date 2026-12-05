@@ -1,0 +1,137 @@
+# 行程計畫檔：AI（或使用者）在這裡決定「去哪、順序、停留多久、說明」，時間與檢查由 scripts/build_trip.py 算。
+# 產出：wiki/trips/<file>.md（不要手改那個檔，改這裡再重跑）。規則：rules/workflows/trip.md「排行程的步驟」。
+#
+# stops 每一筆：
+#   spot: 頁面 id（景點、餐廳、咖啡廳、車站）；null＝沒有固定地點
+#   stay: 停留分鐘（車站、路過填 0）
+#   kind: （選填）free＝自由時間、cafe＝咖啡休息；spot 是 null 時預設 free
+#   note: 說明欄（只寫景點頁有的事實，或「建議」）
+#   at:   （選填）固定到達時間，例如預約入場、等日落
+# 文字欄位裡的 {{頁面 id}} 會換成 [[頁面名稱]]。
+#
+# 2026-11-25 第三版：使用者要求鎌倉與江之島連續排、相同區域排同一天、住宿依景點決定且盡量連續（少換旅館優先）。
+# 順序改成 鎌倉 → 江之島 → 原宿澀谷 → 淺草 → 秋葉原；前 2 晚住鎌倉站周邊、後 2 晚住新宿（只換 1 次旅館，第 3 天搬家）。
+# 對應新規則：settings.yaml 的 trip.no_consecutive_far_days: false、trip.max_stay_changes: 2；每天 days[].stay 是當晚住哪。
+# 2026-11-23 第二版：照新規則重排（輕鬆步調、每天 2–3 個主要景點、09:00–20:00、移動上限 150／遠的區域 210、
+# 每天自由時間與下午咖啡休息；第二版當時遠的區域不連排、住宿固定新宿，第三版起可以連排、住宿依景點決定）。第一版（普通步調）拿掉的景點都放進「備案與可替換」。
+
+file: 東京與鎌倉・江之島5天4夜
+id: trip-jp-5d4n-tokyo-kamakura-202611
+name: 東京與鎌倉・江之島 5 天 4 夜
+country_code: JP
+regions: ["[[神奈川-鎌倉]]", "[[神奈川-江之島]]", "[[東京-澀谷]]", "[[東京-淺草]]", "[[東京-秋葉原]]"]
+stay: jp-stay-kamakura-station      # 第一晚的住宿；每天的 days[].stay 是當晚住哪（住宿規則見 rules/workflows/trip.md）
+stay_station: jp-st-kamakura
+start_date: null
+month: 11           # 營業與日落時間用幾月的資料（出發日期未定時要寫）
+status: 草案
+created: 2026-11-22
+
+lead: 草案（第三版，步調輕鬆）。**住宿分兩處，全程只換 1 次旅館**：前 2 晚住 [[鎌倉站周邊]]（鎌倉、江之島連兩天，當天搭江之電往返，不用回東京）；Day 3 退房搬到新宿，後 2 晚住 [[新宿、東京]]（逛東京市區、最後方便離開）。
+intro:
+  - "**出發日期還沒定**：這份只是安排，Day 1–5 是順序，沒有具體日期，可以依出發日是星期幾對調（見下面「星期幾會影響」）。營業時間與日落時間以 **11 月** 的資料為準，月份不同要重查。4 晚住宿：Day 1–2 住 {{jp-stay-kamakura-station}}，Day 3–4 住 {{jp-stay-shinjuku-tokyo}}。"
+  - "**住宿怎麼決定（新規則）**：先把景點依區域分天，同一區域排同一天；再讓連續的天住同一區，**少換旅館優先**（整趟最多換 2 次，這份只換 1 次）。鎌倉與江之島連續兩天，所以前兩晚住鎌倉站周邊；Day 3 要去東京的原宿與澀谷，退房搬到新宿；最後一晚住東京，方便離開。"
+  - "**抵達與離開時間是假設**：Day 1 中午前已到鎌倉站周邊的旅館放行李（從機場到鎌倉約 1.5–2 小時，航班與機場請你補上）；Day 5 離開時間要你補（所以只排半天）。"
+  - "**步調：輕鬆**。每天 09:00 後出門、20:00 前回到住宿；每天 2–3 個主要景點，另外留一段自由時間和下午的咖啡休息。**鎌倉（Day 1）與江之島（Day 2）連續兩天**（遠的區域可以連著排）；**Day 3 是搬家日**，要 08:00 就退房出門（鎌倉到新宿約 70 分），比較累。"
+  - "表格的「預估時間」是用路段頁的實測時間加上停留時間推算的；搭車另加 10 分等車、每兩站之間加 10 分找路拍照。沒量的標「時間待查」，**反方向沒量的路段**標「反方向參考」，不當作實測。大眾運輸的實測條件是平日 10:00 出發的第一筆建議路線。"
+  - "資料狀態：用到的景點多半是已收藏；{{jp-tokyo-asakusa-warabimochi-motoko}} 是**待確認**，行前要再確認；鎌倉與澀谷的咖啡休息收藏庫裡沒有店家頁，只寫「附近找一家」；Day 5 的秋葉原區域頁整理自攻略，沒有逐店查官網。住宿只到「住宿地區」，個別旅館要訂房再挑。"
+  - "這份行程的順序、停留時間是我（AI）的建議；營業時間、票價等都在各景點頁，行前請以官網為準。"
+
+days:
+  - day: 1
+    theme: 鎌倉半日（鎌倉食堂、小町通り、鶴岡八幡宮）
+    start: "12:30"
+    stay: jp-stay-kamakura-station
+    rain_plan: [jp-kanagawa-kamakura-kamakura-shokudo, jp-kanagawa-kamakura-tsurugaoka-hachimangu]
+    rain_text: 下雨就多留在鎌倉食堂與鶴岡ミュージアム，小町通り縮短。
+    stops:
+      - { spot: jp-st-kamakura, stay: 0, note: "從住宿（鎌倉站周邊）出發；抵達日，假設中午前已把行李放在旅館" }
+      - { spot: jp-kanagawa-kamakura-kamakura-shokudo, stay: 60, note: "午餐；官網營業 11:00–22:00" }
+      - { spot: jp-kanagawa-kamakura-komachi-dori, stay: 60, note: "多數店家休週二到四（官網），出發日是星期幾要先看" }
+      - { spot: null, kind: cafe, stay: 40, note: "小町通り一帶找一家咖啡廳休息（收藏庫還沒有這一帶的咖啡廳頁）" }
+      - { spot: jp-kanagawa-kamakura-tsurugaoka-hachimangu, stay: 90, note: "開門 6:00–20:00；鶴岡ミュージアム週一休（逢假日開館）。11 月日落約 16:31，傍晚的光線很好" }
+      - { spot: jp-st-kamakura, stay: 0, note: "回住宿（鎌倉站周邊）；鶴岡八幡宮→鎌倉站是實測方向" }
+  - day: 2
+    theme: 江之島一日（水族館、江島神社、岩屋）
+    start: "09:00"
+    stay: jp-stay-kamakura-station
+    rain_plan: [jp-kanagawa-enoshima-aquarium, jp-kanagawa-enoshima-benzaiten-nakamise]
+    rain_text: 下雨就把水族館拉長，岩屋改看天氣；江之島とびっちょ本店（11:00–21:00）可當午餐或晚餐備案。
+    stops:
+      - { spot: jp-st-kamakura, stay: 0, note: "從住宿（鎌倉站周邊）搭江之電到片瀬江ノ島站約 33 分；假日人多" }
+      - { spot: jp-st-katase-enoshima, stay: 0 }
+      - { spot: jp-kanagawa-enoshima-aquarium, stay: 90, note: "11 月 9:00–17:00" }
+      - { spot: jp-kanagawa-enoshima-benzaiten-nakamise, kind: free, stay: 60, note: "邊走邊吃當午餐，各店營業時間不同" }
+      - { spot: jp-kanagawa-enoshima-hetsumiya, stay: 40, note: "參拜 8:30–17:00" }
+      - { spot: jp-kanagawa-enoshima-iwaya, stay: 30, note: "9:00–17:00（依季節），悪天候時是否封閉待查" }
+      - { spot: jp-kanagawa-enoshima-uomitei, stay: 0, note: "路過；想坐下來吃海鮮可以在這裡（最後點餐 17:00）" }
+      - { spot: jp-kanagawa-enoshima-cafe-madu, stay: 40, note: "咖啡休息，看海。平日 11:00–18:00（LO 17:00）、週六日假日 10:00–19:00（LO 18:00）" }
+      - { spot: jp-st-katase-enoshima, stay: 0, note: "從島的深處走回站要 22 分，11 月日落約 16:31，這樣排可以在日落前走回來" }
+      - { spot: jp-st-kamakura, stay: 0, note: "搭江之電回住宿（片瀬江ノ島站→鎌倉站這個方向沒量，用去程時間參考）" }
+  - day: 3
+    theme: 搬到新宿＋原宿與澀谷（明治神宮、竹下通り、SHIBUYA SKY 日落）
+    start: "08:00"   # 這天要退房、從鎌倉搬到新宿（約 70 分），提早 30 分以上出門，下午才趕得上 SHIBUYA SKY 的日落
+    stay: jp-stay-shinjuku-tokyo
+    rain_plan: [jp-tokyo-shibuya-shibuya-sky]
+    rain_text: 下雨屋上會關閉，改在 SHIBUYA SKY 室內展望回廊與澀谷的購物設施；明治神宮可縮短。
+    stops:
+      - { spot: jp-st-kamakura, stay: 0, note: "退房，這天從鎌倉搬到新宿；湘南新宿線約 60 分直達（新宿→鎌倉實測，反方向用去程時間參考）" }
+      - { spot: jp-st-shinjuku, stay: 20, note: "先到新宿的住宿放行李（假設可以寄放）" }
+      - { spot: jp-st-harajuku, stay: 0 }
+      - { spot: jp-tokyo-shibuya-meiji-jingu, stay: 90, note: "11 月開門 6:10–16:10，所以排上午；從入口到御社殿約 10 分" }
+      - { spot: jp-tokyo-shibuya-takeshita-street, stay: 60, note: "歩行者專用從 11:00 開始，非常擁擠，靠左走" }
+      - { spot: jp-st-harajuku, stay: 0 }
+      - { spot: jp-st-shibuya, stay: 0 }
+      - { spot: null, stay: 90, note: "澀谷站周邊吃午餐、逛街（中心街、SHIBUYA109 等，見 [[東京-澀谷]] 店家候選清單）" }
+      - { spot: null, kind: cafe, stay: 40, note: "澀谷站一帶找一家咖啡廳休息（收藏庫還沒有這一帶的咖啡廳頁）" }
+      - { spot: jp-tokyo-shibuya-scramble-crossing, stay: 15, at: "15:45", note: "順路看站前十字路口；開放時間沒有官方說法，待確認" }
+      - { spot: jp-tokyo-shibuya-shibuya-sky, stay: 120, at: "16:00", note: "11 月日落約 16:34，16:00 入場可以從日落看到夜景；屋上遇雨會關閉" }
+      - { spot: jp-st-shibuya, stay: 0 }
+      - { spot: jp-st-shinjuku, stay: 0, note: 回住宿（新宿） }
+  - day: 4
+    theme: 淺草半日＋晴空塔夜景
+    start: "11:30"   # 前一天從鎌倉搬到新宿、行程滿，這天上午休息或補眠
+    stay: jp-stay-shinjuku-tokyo
+    rain_plan: [jp-tokyo-asakusa-skytree, jp-tokyo-asakusa-daikokuya-tempura]
+    rain_text: 下雨就把淺草寺縮短，多留在室內的晴空塔與東京ソラマチ。
+    stops:
+      - { spot: jp-st-shinjuku, stay: 0, note: 從住宿的新宿站出發（上午可以休息、補眠） }
+      - { spot: jp-st-asakusa, stay: 0 }
+      - { spot: jp-tokyo-asakusa-daikokuya-tempura, stay: 60, note: "午餐：天麩羅。官網營業 11:00–20:00，中午可能要排隊" }
+      - { spot: null, stay: 60, note: "仲見世通り與淺草街區慢慢逛，或回去再看一次喜歡的店" }
+      - { spot: jp-tokyo-asakusa-warabimochi-motoko, stay: 40, note: "咖啡休息：蕨餅。營業到 18:00（資料待確認，單一來源）" }
+      - { spot: jp-tokyo-asakusa-sensoji, stay: 60, note: "本堂 11 月開到 17:00；先看雷門與仲見世通再進本堂。去押上站步行 29 分偏長，可改搭車（這段沒量，行前看 Google 地圖）" }
+      - { spot: jp-st-oshiage, stay: 0 }
+      - { spot: jp-tokyo-asakusa-skytree, stay: 90, note: "看夜景；營業時間逐日公告（只查過 11/19、11/23），行前看官網。還有體力可以逛塔下的東京ソラマチ" }
+      - { spot: jp-st-oshiage, stay: 0 }
+      - { spot: jp-st-shinjuku, stay: 0, note: 回住宿（新宿） }
+  - day: 5
+    theme: 秋葉原半日（彈性日，依航班調整）
+    start: "10:00"
+    stay: jp-stay-shinjuku-tokyo
+    rain_plan: []
+    rain_text: 秋葉原的店多在室內，下雨影響不大。
+    stops:
+      - { spot: jp-st-shinjuku, stay: 0, note: "退房後出發；行李可寄放或帶著走（航班時間請你補上）" }
+      - { spot: jp-st-akihabara, stay: 0, note: 秋葉原站 }
+      - { spot: null, stay: 180, note: "秋葉原逛街（逛法與店家候選見 [[東京-秋葉原]]；各店營業時間沒查，行前確認）" }
+
+notes:
+  - "**日落約 16:31–16:34**：Day 3 的 SHIBUYA SKY 排 16:00 入場看日落到夜景；Day 2 在江之島，從鎌倉站 09:00 出發，日落前就能從島上走回車站。明治神宮 11 月 16:10 關門，所以排在 Day 3 上午。"
+  - "**住宿**：Day 1–2 住鎌倉站周邊（江之電到江之島 33 分，鶴岡八幡宮走路 10 分）；Day 3 搬到新宿住 Day 3–4 兩晚。搬家日的行李要先寄放或直接帶去新宿的旅館；Day 5 退房後行李可以寄放。"
+  - "**Day 3 比較累**：08:00 出門、鎌倉搬到新宿、再去原宿與澀谷，18:16 才回旅館；體力不夠可以把竹下通り拿掉。Day 4 因此排下午才出發（上午休息）。"
+  - "晴空塔營業時間是**逐日公告**，只查過 11/19 與 11/23；出發日當天的時間要看官網。"
+  - "蕨餅 Motoko 營業時間兩個來源不一致（資料待確認）；澀谷十字路口沒有官方開放時間。"
+
+weekday:
+  - "[[小町通り]]：多數店家休週二到四（官網 FAQ），Day 1 盡量排在週五到週一。"
+  - "[[鶴岡八幡宮]]：鶴岡ミュージアム週一休（逢假日開館）；寶物殿換展時休館。"
+  - "[[NaniwayaCafe]]：兩個來源寫的公休不同（協會官網週二；食べログ週二、週三），排在週二、週三以外。"
+  - "週末或假日：竹下通り（Day 3）與江之島（Day 2）會很擠，竹下通り靠左走；[[江之島CafeMadu]] 的營業時間平日與週末不同。"
+  - "晴空塔、SHIBUYA SKY 等當天營業時間與開放狀態，出發前一週再看官網。"
+
+alternatives:
+  - "鎌倉的 {{jp-kanagawa-kamakura-kotokuin-daibutsu}}（從鎌倉站換江之電到長谷站）與七里ヶ浜的 {{jp-kanagawa-kamakura-windera-cafe-shichirigahama}}（看夕陽吃晚餐）：因為住在鎌倉站周邊，Day 1 或 Day 2 回程時很順路，想去可以換掉 Day 1 的小町通り，或在 Day 2 傍晚加一段（同一區域，不用另排一天）。"
+  - "江之島還有 {{jp-kanagawa-enoshima-sea-candle}}（江之島海蠟燭展望燈塔），體力夠可以加在 Day 2。"
+  - "還有時間或想換口味：[[東京-下北澤]]（古著，店中午後才開）、[[東京-中野]]、[[東京-中目黑]]、{{jp-tokyo-azabujuban-naniwaya-cafe}}（週二、週三公休，排的那天要避開）。"
+  - "江之島用餐備案：{{jp-kanagawa-enoshima-uomitei}}（最後點餐 17:00）、{{jp-kanagawa-enoshima-tobiccho-honten}}（11:00–21:00，無休）。"

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WanderNote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Huninn&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/theme.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="WanderNote 首頁"><img class="brand-logo" src="./assets/img/wandernote-logo.png" alt="WanderNote" width="170" height="50"></a>
+      <a class="link" href="./index.html" aria-current="page">首頁</a>
+      <a class="link" href="./add.html">新增景點</a>
+      <a class="link" href="./trip.html">景點收藏</a>
+      <a class="link" href="./itinerary.html">旅遊行程</a>
+      <a class="link" href="./diary.html">旅行足跡</a>
+      <a class="link" href="./chat.html">AI 旅遊助手</a>
+      <a class="link" href="./settings.html">設定</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>挑一個地方，<br>問問查證過的旅遊筆記。</h1>
+      <p>景點、交通和行程都先查證過才收進來；AI 旅遊助手只照收藏的資料回答，每句都附出處。從地圖選一個縣市開始看看。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./chat.html">AI 旅遊助手</a>
+        <a class="btn btn-ghost" href="./itinerary.html">看旅遊行程</a>
+      </div>
+      <p class="hero-postcard">✉ 想寫一張明信片？<a href="./album.html">前往明信片 →</a></p>
+    </section>
+
+    <div id="app"><p class="panel">載入中…</p></div>
+
+    <footer class="footer">
+      AI 只照收藏庫的資料回答，營業時間、票價出發前請再向官方確認；交通時間是 Google 地圖實測。AI 用的是你自己的 Groq 金鑰，只存在這個瀏覽器。
+    </footer>
+  </main>
+  <script type="module" src="./assets/js/pages/home.js"></script>
+  <script type="module" src="./assets/js/nav.js"></script>
+</body>
+</html>

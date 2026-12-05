@@ -1,0 +1,15 @@
+{
+  "name": "wandernote",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "spots": "node scripts/build-spots.mjs",
+    "rag": "node scripts/build-rag.mjs",
+    "rag:test": "node scripts/test-rag.mjs",
+    "chat:test": "node scripts/test-chat.mjs",
+    "pack": "node scripts/pack-db.mjs",
+    "db:test": "node scripts/test-db.mjs",
+    "collect:check": "node scripts/check-collect.mjs"
+  }
+}

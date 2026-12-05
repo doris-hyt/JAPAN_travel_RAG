@@ -1,0 +1,111 @@
+# 設定檔：所有數字、門檻與固定列表只寫在這裡。
+# rules/ 底下的規則檔與 scripts/ 的檢查腳本都引用這份，不要在別處重寫一次。
+# 修改前先和使用者討論，改完在 wiki/log.md 記一筆 schema。
+
+# ---------- 固定列表（列舉值） ----------
+enums:
+  category: [寺社, 自然, 城堡史蹟, 博物館美術館, 購物商圈, 溫泉, 遊樂設施, 展望景觀, 街區散步, 體驗活動, 交通樞紐]
+  best_season: [春, 夏, 秋, 冬, 全年]
+  status: [已收藏, 待確認]            # 景點、餐飲、活動：依證據由 Claude 決定，使用者不審核。核心欄位都達「已確認」（rules/evidence.md）＝已收藏；否則＝待確認
+  trip_status: [草案, 定案]
+  indoor_outdoor: [戶外, 室內, 兩者]
+  origin: [user, suggested]
+  physical_level: [輕鬆, 中等, 吃力]
+  suitable_for: [親子, 長輩, 情侶, 朋友, 獨旅]
+  best_time_of_day: [清晨, 上午, 中午, 下午, 傍晚, 夜間]
+  recommendation_basis: [地理相近, 主題相近, 季節時令, 互補體驗]
+  route_mode: [步行, 大眾運輸]
+  route_kind: [access, walk, route]   # access＝車站到地點；walk＝地點之間步行；route＝大眾運輸（車站之間或地點到車站）
+  date_status: [已公布, 日期待查證, 已結束]
+  source_type: [web, image, note]
+  reliability: [高, 中, 低]
+  provided_by: [user, claude-verify]
+  stay_point_kind: [特色, 優點, 缺點, 交通]
+  source_kind: [來源, 整理]           # 整理＝沒有來源的建議（原本寫「我的整理」）
+
+# ---------- 查證 ----------
+evidence:
+  # 查證狀態表「證據狀態」欄的開頭只能是這些；來源之間不一致時加「；有矛盾」
+  states: [官方已核對, 旅遊專門網站查證, Google 地圖實測, 多來源一致, 單一來源, 無來源]
+  strong: [官方已核對, 旅遊專門網站查證, Google 地圖實測, 多來源一致]   # 算「已確認」的
+  acceptable_marker: 可接受          # 單一來源寫了「可接受」就不算待查證（見 rules/evidence.md）
+  official_states: [已有官網資料, 已知官網，尚未取得, 尚未找到官網]
+  # 欄位名稱含這些字就是「核心欄位」（時間與地點）
+  core_field_words: [營業, 開放, 公休, 休業, 地址, 座標, 最後點餐, 拝觀時間, 日期]   # 交通時間改看路段頁的 evidence
+  source_priority: [inbox 官網全文, 使用者提供的旅遊專門網站, Claude 查到的媒體, Google 地圖（只量時間與位置）]
+  verified_max_age_days: 365         # 營業資訊超過這麼久要重新查證
+
+# ---------- 推薦 ----------
+recommend:
+  per_category: 3
+  categories: [景點, 美食, 咖啡廳甜點, 購物, 活動]   # 每次推薦都做；購物建頁用 spot，category 欄寫「購物」
+  optional_categories: [娛樂]        # 預設不推薦，使用者要求（例如「附近有遊樂園嗎」）才加；建頁用 spot，category 欄寫「娛樂」
+  max_same_basis: 2                  # 同一類推薦裡，同一種依據最多幾個
+  event_window_days: 60              # 活動預設找今天起幾天內
+
+# ---------- 交通 ----------
+transport:
+  tool: Google 地圖                  # 時間只能來自 Google 地圖實測，不用估計或直線距離
+  depart_time: 平日 10:00             # 大眾運輸固定用這個出發時間查，數字才能互相比較
+  record: [路線, 所需時間, 轉乘次數, 查詢日期, 路線連結]
+  skip: [班次時刻]                    # 使用者決定不查時刻；票價只在有官方來源時記
+  walk_circle_max_min: 20            # 步行圈上限
+  transit_circle_max_min: 60         # 大眾運輸圈上限
+  far_note_over_min: 30              # 超過要寫 distance_note（單程、來回、為什麼值得、適不適合同一天）
+  transfers_max: 2                   # 單段最多轉幾次車
+  daily_move_max_min: 150            # 一天的總移動時間上限（排行程用；2026-11-23 使用者改 180→150）
+  far_day_move_max_min: 210          # 去遠的區域（單程 ≥ trip.far_day_min）那天放寬到這裡
+  priority: 少轉乘                    # 少轉乘／最快／最少走路
+  taxi: false
+  passes: [江の島・鎌倉フリーパス]
+  pace: 輕鬆                          # 輕鬆／普通／緊湊（2026-11-23 使用者選輕鬆）
+  direction: 單向                     # 單向＝只查去程；雙向＝去回都查
+  recheck_after_days: 365
+
+# ---------- 住宿 ----------
+stay:
+  default_area: null                 # 例：jp-stay-fujisawa-station；null＝依行程建議
+  station_walk_max_min: 10
+
+# ---------- 排行程（rules/workflows/trip.md「排行程的步驟」）----------
+# 2026-11-23 與使用者一起定（步調輕鬆、09:00–20:00、移動上限 150／遠的區域 210、要留空檔）。
+# 停留時間是 AI 的建議範圍，不是查證過的事實；緩衝是推算時間用的假設。
+trip:
+  day_window: ["09:00", "20:00"]     # 每天預設出門、最晚回到住宿；行程趕的那天可以提早出門（使用者 2026-11-23 同意），回住宿時間仍以 20:00 為限
+  earliest_start: "08:00"            # 提早出門最早到這裡
+  arrival_day_start: "12:30"         # 抵達日從住宿出發的時間（假設中午前已放行李）
+  last_day: 半日                      # 離開日只排半天，離開時間由使用者補
+  main_spots_per_day: [2, 3]         # 每天主要景點數（不算用餐、咖啡、自由時間、車站）
+  main_spot_min_stay: 30             # 停留不到這個分鐘數的（路過的十字路口、拍照點）不算主要景點
+  far_day_min: 60                    # 單程 ≥ 這個分鐘數的區域，獨立排一整天（移動上限用 transport.far_day_move_max_min）
+  max_stay_changes: 2                # 整趟最多換幾次旅館（2026-11-25 使用者定：少換旅館優先）；連續的天盡量住同一區，住不連續就先調日程順序
+  no_consecutive_far_days: false     # 2026-11-25 使用者改：遠的區域可以連著排（原本 true＝中間插一天市區）；改回 true 就恢復原規則
+  max_areas_per_day: 2               # 一天最多幾個區域（要相鄰）
+  buffer_min:                        # 推算「預估時間」時加在路段時間上的緩衝
+    transit: 10                      # 大眾運輸：等車、走到月台（使用者要求加大，5→10）
+    walk: 0
+    between_stops: 10                # 每兩個停留點之間再加：找路、拍照
+    no_route: 20                     # 沒有路段頁：先抓 20 分，表格標「時間待查」
+    free: 10                         # 自由逛（沒有固定地點）前後
+  free_time_min: 60                  # 每天留一段自由時間，不排景點
+  cafe_break: { window: ["14:00", "16:00"], stay_min: [30, 40] }  # 下午排一個咖啡廳或甜點店休息
+  meals: { lunch: ["11:30", "13:30"], dinner: ["17:30", "19:30"] }
+  sunset_arrive_before_min: 30       # 看日落的景點，至少日落前幾分鐘到
+  stay_min:                          # 停留時間建議範圍（分）；依景點規模取值，行程頁要寫明是建議
+    大型寺社: [60, 90]
+    小型寺社: [30, 45]
+    街道商店街: [45, 75]
+    展望台: [110, 150]               # 含等日落到夜景
+    水族館博物館: [90, 120]
+    午餐: [50, 60]
+    晚餐: [60, 100]                  # 看景吃飯取長的
+    甜點咖啡: [30, 40]
+    路口拍照小景點: [20, 30]
+    區域自由逛: [90, 180]
+
+# ---------- 簡報 ----------
+slides:
+  min_user_sources: 5                # 做簡報前至少要有幾個 provided_by: user 的來源
+  count: [10, 12]
+  max_check_rounds: 3
+  min_contrast: 4.6

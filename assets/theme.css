@@ -1,0 +1,648 @@
+/* WanderNote — 旅行軟木板主題。全站唯一的樣式檔，顏色只用這裡的變數。 */
+:root {
+  --paper: #f8eed7;        /* 軟木板底 */
+  --board-2: #f1e3c0;
+  --speckle: rgba(120, 80, 40, .14);
+  --card: #fffbf2;         /* 相紙 */
+  --ink: #4a3426;          /* 咖啡色墨水 */
+  --ink-soft: #67503f;
+  --line: #b99d6f;
+  --accent: #b6532d;       /* 磚紅：主要動作與連結 */
+  --accent-deep: #8a3c1a;  /* 按鈕底邊 */
+  --accent-ink: #ffffff;
+  --accent-soft: #f4d9c6;
+  --accent-text: #8a3c1a;  /* 放在 --accent-soft 上的字色 */
+  --coin: #e8b04a;         /* 暖黃：進度、獎勵 */
+  --coin-soft: #f9e5b3;
+  --coin-ink: #6b4700;
+  --coin-ink-on: #3a2a00;  /* 放在 --coin 上的字色 */
+  --ok: #2b6648;   --ok-soft: #d9ecd9;
+  --mute: #66594d; --mute-soft: #eadfcb;
+  --bad: #a3402a;  --bad-soft: #f7d8cf;
+  --tape-1: #e8b04a; --tape-2: #e9a5a0; --tape-3: #9fcfc4;
+  --photo-place: #cfe3d6; --photo-activity: #f3d3c2;
+  --shadow: 0 6px 14px rgba(74, 52, 38, .22);
+  /* 首頁地圖 8 大地區（柔和色） */
+  --reg-hokkaido: #f3b08c; --reg-tohoku: #f5c98a; --reg-kanto: #f1dd8a; --reg-chubu: #c3dc95;
+  --reg-kinki: #9fd6c6; --reg-chugoku: #9fc8ea; --reg-shikoku: #f2b3c8; --reg-kyushu: #b8c3ef;
+  --map-line: #fffbf2;
+  --round: "Huninn", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --sans: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #2a1f18; --board-2: #231a14; --speckle: rgba(255, 220, 170, .06);
+    --card: #3b2e25; --ink: #f1e4cf; --ink-soft: #c4ae93; --line: #5a4636;
+    --accent: #f0a070; --accent-deep: #b86d3f; --accent-ink: #2a160b; --accent-soft: #52331f; --accent-text: #f6b992;
+    --coin: #e8b04a; --coin-soft: #4a3b14; --coin-ink: #f6d98f;
+    --ok: #8fd3a8; --ok-soft: #1f3a2b; --mute: #c9b9a4; --mute-soft: #4a3d32;
+    --bad: #f09a86; --bad-soft: #4d2a24;
+    --photo-place: #3d5547; --photo-activity: #5e3f31; --shadow: 0 6px 14px rgba(0, 0, 0, .45);
+    --reg-hokkaido: #b4775a; --reg-tohoku: #b39159; --reg-kanto: #ad9e57; --reg-chubu: #80a05f;
+    --reg-kinki: #5f9c8c; --reg-chugoku: #5d8cb0; --reg-shikoku: #ad7489; --reg-kyushu: #7a84b4;
+    --map-line: #2a1f18;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--sans); line-height: 1.75; font-size: 16px; min-height: 100vh;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--speckle) 1.2px, transparent 1.8px),
+    radial-gradient(var(--speckle) 1px, transparent 1.6px),
+    linear-gradient(180deg, var(--paper), var(--board-2));
+  background-size: 17px 17px, 29px 29px, auto;
+  background-position: 0 0, 9px 13px, 0 0;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--round); font-weight: 400; line-height: 1.35; margin: 0 0 .5em; }
+img, svg { max-width: 100%; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+/* 導覽列 */
+.nav { padding: 12px 0; }
+.nav .wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 6px 8px 6px 20px; max-width: 928px; }
+.brand { font-family: var(--round); font-size: 1.1rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand span { color: var(--accent); }
+.brand { display: flex; align-items: center; }
+.brand-logo { display: block; height: 50px; width: auto; }   /* 站名圖：assets/img/wandernote-logo.png（從 WanderNote 暖色旅行貼紙.png 去掉邊緣雜點、縮到導覽列大小） */
+.nav a.link { color: var(--ink); text-decoration: none; padding: 6px 16px; border-radius: 999px; }
+.nav a.link:hover { background: var(--accent-soft); }
+.nav a.link[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+/* 窄畫面：連結收進「☰ 選單」（nav.js 加上 .js 才生效，沒有 JS 時連結照常顯示） */
+.nav-toggle { display: none; font: inherit; font-weight: 700; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.nav-toggle:hover { background: var(--accent-soft); }
+.nav-toggle:focus-visible { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+@media (max-width: 860px) {
+  .nav.js .nav-toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .nav.js a.link { display: none; }
+  .nav.js.open a.link { display: block; flex: 1 0 100%; padding: 10px 16px; }
+  .nav.js.open .wrap { padding-bottom: 12px; }
+}
+
+/* 標題區 */
+.hero { padding: 40px 0 16px; }
+.hero .eyebrow { display: inline-block; background: var(--coin-soft); color: var(--coin-ink); font-weight: 700;
+  font-size: .85rem; padding: 2px 14px; border-radius: 999px; }
+.hero h1 { font-size: clamp(1.9rem, 5.5vw, 2.9rem); margin: .35em 0 .35em; }
+.hero p { max-width: 36em; color: var(--ink-soft); margin: 0 0 22px; }
+
+/* 按鈕：膠囊形，底邊較深做出立體感 */
+.btn { display: inline-block; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+  padding: 9px 22px; border-radius: 999px; border: 0; background: var(--card); color: var(--accent-text);
+  box-shadow: 0 3px 0 var(--line); transition: transform .08s, box-shadow .08s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 4px 0 var(--accent-deep); }
+.btn-primary:active { box-shadow: 0 1px 0 var(--accent-deep); transform: translateY(3px); }
+.btn-ghost { background: transparent; box-shadow: none; border: 2px solid var(--line); color: var(--ink-soft); }
+
+/* 區塊標題 */
+.section-title { display: flex; align-items: center; gap: 10px; margin: 32px 0 18px; }
+.section-title h2 { margin: 0; font-size: 1.35rem; }
+.pill { display: inline-block; background: var(--coin); color: var(--coin-ink-on); font-weight: 700; font-size: .8rem;
+  padding: 0 12px; border-radius: 999px; line-height: 1.8; }
+
+/* 寶麗來卡片 */
+.grid { display: grid; gap: 28px 22px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); padding: 8px 0 4px; }
+.card { position: relative; background: var(--card); border-radius: 6px; box-shadow: var(--shadow);
+  padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 6px;
+  text-decoration: none; color: inherit; transition: transform .18s; }
+.grid > .card:nth-child(3n+1) { transform: rotate(-1.6deg); }
+.grid > .card:nth-child(3n+2) { transform: rotate(1.2deg); }
+.grid > .card:nth-child(3n)   { transform: rotate(-.6deg); }
+a.card:hover, a.card:focus-visible { transform: rotate(0) scale(1.03); z-index: 1; }
+.card::before { /* 紙膠帶 */
+  content: ""; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; margin-left: -38px;
+  background: var(--tape-1); opacity: .88; transform: rotate(-3deg); border-radius: 2px;
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 96% 50%, 100% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%, 3% 50%); }
+.grid > .card:nth-child(3n+2)::before { background: var(--tape-2); transform: rotate(2deg); }
+.grid > .card:nth-child(3n)::before   { background: var(--tape-3); transform: rotate(-1.5deg); }
+.card .photo { position: relative; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden;
+  display: grid; place-items: center; font-size: 3rem; background: var(--photo-place);
+  box-shadow: inset 0 0 0 1px rgba(74, 52, 38, .12); }
+.card .photo.activity { background: var(--photo-activity); }
+.card .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .photo .badge { position: absolute; left: 8px; top: 8px; z-index: 1; }
+.card h3 { margin: 6px 4px 0; font-size: 1.25rem; color: var(--ink); }
+.card p { margin: 0 4px; color: var(--ink-soft); font-size: .95rem; }
+.card .meta { margin: auto 4px 0; padding-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; color: var(--ink-soft); font-size: .85rem; }
+.card .go { margin-left: auto; color: var(--accent-text); font-weight: 700; }
+.card.placeholder { background: transparent; box-shadow: none; border: 2px dashed var(--line); border-radius: 6px;
+  align-items: center; justify-content: center; text-align: center; color: var(--ink-soft); min-height: 200px; transform: none !important; }
+.card.placeholder::before { display: none; }
+
+/* 狀態標籤（統一使用） */
+.badge { display: inline-block; font-size: .78rem; font-weight: 700; padding: 1px 10px; border-radius: 999px; line-height: 1.7; }
+.badge-ok   { background: var(--ok-soft);   color: var(--ok); }
+.badge-mute { background: var(--mute-soft); color: var(--mute); }
+.badge-warn { background: var(--coin-soft); color: var(--coin-ink); }
+.badge-bad  { background: var(--bad-soft);  color: var(--bad); }
+.badge-type { background: var(--accent-soft); color: var(--accent-text); }
+
+/* 新增頁的表單 */
+.field { display: block; margin: 0 0 14px; font-weight: 700; }
+.field textarea, .panel > textarea { display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; resize: vertical; }
+.panel > textarea { margin: 0 0 12px; font-size: .9rem; }
+.input { display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; color: var(--ink);
+  background: var(--paper); border: 2px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+/* 下拉選單：跟文字欄位同樣的外觀（原生下拉的字會縮排、顏色和字型不一樣） */
+select.input { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%);
+  background-position: calc(100% - 24px) 50%, calc(100% - 18px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; }
+select.input option { color: var(--ink); background: var(--paper); }
+/* 欄位底下的說明小字：不要繼承標籤的粗體 */
+.field .small { display: block; margin-top: 6px; font-weight: 400; }
+.input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.actions { display: flex; gap: 10px 12px; flex-wrap: wrap; align-items: center; margin: 10px 0 4px; }
+.spotcard h3 { font-size: 1.1rem; margin-top: 1em; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.spotcard .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.trip-item { align-items: flex-start !important; }
+.trip-item input[type="checkbox"] { margin-top: 6px; width: 18px; height: 18px; accent-color: var(--accent); flex: 0 0 auto; }
+.trip-item p { margin: 2px 0 0; }
+.field input[type="file"] { display: block; margin-top: 6px; font: inherit; font-weight: 400; max-width: 100%; }
+.cover-thumb { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; vertical-align: middle; margin-right: 8px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* 計畫頁 */
+.back { display: inline-block; margin: 8px 0 0; text-decoration: none; font-weight: 700; }
+.plan-head { padding: 12px 0 8px; }
+.plan-head .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.plan-head h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin: .3em 0 .4em; }
+.panel { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 20px 22px; margin: 18px 0; }
+.panel h2 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.panel.note { background: var(--coin-soft); color: var(--coin-ink); }
+.panel.note p { margin: 0; white-space: pre-wrap; }
+.small { color: var(--ink-soft); font-size: .88rem; }
+.route { padding-left: 1.4em; margin: 0; }
+.route li { margin: .35em 0; }
+.errors { color: var(--bad); }
+.notice { background: var(--bad-soft); color: var(--bad); border-radius: 12px; padding: 8px 14px; }
+.notice.soft { background: var(--coin-soft); color: var(--coin-ink); }
+.prefs { display: grid; gap: 12px; margin: 12px 0 16px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.chip { font: inherit; cursor: pointer; border: 2px solid var(--line); background: transparent; color: var(--ink);
+  border-radius: 999px; padding: 3px 14px; }
+.chip small { margin-left: 6px; color: var(--ink-soft); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip.on small { color: var(--accent-ink); }
+.spots { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 12px; }
+.spot { border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.spot-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.spot-head h3 { margin: 0; font-size: 1.15rem; }
+.km { margin-left: auto; font-weight: 700; color: var(--accent-text); }
+.spot p { margin: 0; }
+.spot .match { color: var(--ok); font-weight: 700; font-size: .9rem; }
+.spot .links { display: flex; gap: 6px 12px; flex-wrap: wrap; font-size: .85rem; color: var(--ink-soft); }
+.spot .btn { align-self: flex-start; margin-top: 4px; }
+.btn-sm { padding: 3px 14px; font-size: .85rem; }
+.filtered { margin-top: 16px; }
+.filtered summary, .panel details summary { cursor: pointer; font-weight: 700; color: var(--accent-text); }
+.pending, .mine { list-style: none; padding: 0; margin: 0; }
+.pending li, .mine li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px dashed var(--line); white-space: nowrap; }
+thead th { color: var(--ink-soft); font-size: .85rem; }
+th:first-child, tbody th { text-align: left; }
+code { background: var(--mute-soft); border-radius: 6px; padding: 0 6px; }
+
+.footer { margin: 48px 0 32px; padding-top: 16px; border-top: 2px dashed var(--line); color: var(--ink-soft); font-size: .9rem; }
+
+@media (max-width: 480px) {
+  .hero { padding-top: 28px; }
+  .nav .wrap { padding-left: 16px; }
+  .grid { gap: 26px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 歪斜是靜態外觀，保留；只關掉過場與滑過時的放大、位移 */
+  .card, .btn { transition: none; }
+  a.card:hover, a.card:focus-visible { transform: none; }
+  .btn:hover, .btn:active { transform: none; }
+}
+
+/* 照片輪播 */
+.slide { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--mute-soft); }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%;
+  border: 0; cursor: pointer; font: inherit; font-size: 1.6rem; line-height: 1; padding: 0 0 4px;
+  background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.slide-btn.prev { left: 10px; } .slide-btn.next { right: 10px; }
+.slide-btn:hover { background: var(--accent-soft); }
+.slide-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: .92rem; color: var(--ink-soft); }
+.slide-count { flex: 0 0 auto; font-weight: 700; }
+.slide-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.slide-dot { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; cursor: pointer; background: var(--line); }
+.slide-dot.on { background: var(--accent); }
+
+.spot .links a.route { flex: 0 0 100%; padding: 0; margin: 0; font-weight: 700; font-size: .92rem; }
+
+/* 聊天頁 */
+.chat-log { display: flex; flex-direction: column; gap: 12px; margin: 18px 0; }
+.chat-log > * { scroll-margin-bottom: 220px; } /* 捲到最新一則時，不被下方固定的輸入框擋住 */
+.bubble { border-radius: 20px; padding: 12px 18px; box-shadow: var(--shadow); max-width: 100%; overflow-wrap: anywhere; }
+.bubble p { margin: 0 0 8px; } .bubble p:last-child { margin-bottom: 0; }
+.bubble.user { align-self: flex-end; max-width: 85%; background: var(--accent-soft); color: var(--accent-text); }
+.bubble.bot { align-self: stretch; background: var(--card); }
+.bubble .answer { white-space: pre-wrap; }
+.cite { display: inline-block; font-size: .72rem; font-weight: 700; line-height: 1.5; padding: 0 6px; margin: 0 2px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); vertical-align: super; }
+a.cite { text-decoration: none; }
+a.cite:hover { background: var(--accent); color: var(--accent-ink); }
+.src-title .cite { vertical-align: baseline; }
+.check-list, .remind-list { list-style: none; padding: 0; margin: 8px 0; font-size: .9rem; }
+.remind-list li { background: var(--coin-soft); color: var(--coin-ink); border-radius: 10px; padding: 4px 12px; margin: 4px 0; }
+.src-list { margin-top: 10px; }
+.src-head { margin: 0 0 2px; font-weight: 700; }
+.src-card { border-top: 1px dashed var(--line); padding: 8px 0; scroll-margin-top: 16px; }
+.src-card:target { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; } /* 點「出處1」跳過來時亮一下 */
+.src-title { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 4px; }
+.src-links { margin: 2px 0 4px; padding-left: 20px; font-size: .9rem; }
+.src-links li { margin: 2px 0; }
+.chat-form { position: sticky; bottom: 8px; margin-top: 8px; }
+.chat-form .field { margin-bottom: 4px; }
+@media (max-width: 600px) { .chat-form { position: static; } } /* 手機畫面矮，固定的輸入框會蓋掉太多回答 */
+.trip-table { overflow-x: auto; margin: 10px 0 4px; }
+.trip-table table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+.trip-table th, .trip-table td { border-bottom: 1px dashed var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.trip-table th { background: var(--mute-soft); color: var(--mute); white-space: nowrap; }
+.trip-table td:first-child { white-space: nowrap; font-weight: 700; }
+.transport { background: var(--mute-soft); border-radius: 12px; padding: 8px 14px; margin: 10px 0; }
+.transport ul { margin: 4px 0; padding-left: 20px; }
+.transport li { margin: 2px 0; }
+.transport p { margin: 4px 0 0; }
+
+/* 行程頁 */
+.day-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+.day-tab { text-decoration: none; font-weight: 700; color: var(--ink-soft); background: var(--card); border: 2px solid var(--line);
+  padding: 4px 16px; border-radius: 999px; }
+button.day-tab { font: inherit; font-weight: 700; cursor: pointer; }   /* 景點收藏頁的頁籤是按鈕 */
+.day-tab:hover { background: var(--accent-soft); }
+.day-tab.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.day-panel ul { padding-left: 22px; }
+.day-panel h3 { margin-top: 1em; }
+.link-btn { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.link-btn:hover { color: var(--accent-deep); }
+.chat-form.chat-form-static { position: static; }
+
+/* 行程時刻表（精簡版）：時段｜地點｜下一站；說明在旁邊 */
+.trip-table td.t { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trip-table tr.pass td { color: var(--ink-soft); font-size: .85rem; }
+.trip-table tr.pass td.t { font-weight: 400; }
+.trip-table tr.sel td { background: var(--accent-soft); }
+.trip-table td.next .to { display: block; }
+.trip-table td.next .how { display: block; font-size: .8rem; color: var(--ink-soft); }
+.row-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  text-decoration: underline dotted; text-underline-offset: 3px; }
+.trip-table tr.stop .row-btn { color: var(--accent); font-weight: 700; }
+.row-btn .info { text-decoration: none; display: inline-block; font-size: .8rem; }
+.row-btn:hover { color: var(--accent-deep); }
+.day-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; align-items: start; }
+.day-detail { position: sticky; top: 12px; background: var(--paper); border: 2px dashed var(--line); border-radius: 16px; padding: 12px 14px; font-size: .92rem; }
+.day-detail h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.day-detail p { margin: 4px 0 8px; }
+.detail-close { float: right; margin: -2px -4px 4px 8px; }
+@media (max-width: 760px) {
+  .day-layout { grid-template-columns: 1fr; }
+  /* 手機：沒選的時候不佔位置；選了就從下方跳出來 */
+  .day-detail { display: none; }
+  .day-layout.has-sel .day-detail { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; top: auto; z-index: 20;
+    max-height: 60vh; overflow: auto; background: var(--card); border-style: solid; box-shadow: var(--shadow); }
+}
+/* 行程頁總覽：每天一行，點了切到那天 */
+.overview-days { list-style: none; padding: 0; margin: 4px 0 10px; }
+.overview-days li { border-bottom: 1px dashed var(--line); }
+.overview-days a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 4px; color: var(--ink); text-decoration: none; }
+.overview-days a:hover { background: var(--accent-soft); border-radius: 10px; }
+.overview-days .small { margin-left: auto; font-variant-numeric: tabular-nums; }
+.overview-days .small + .small { margin-left: 0; flex-basis: 100%; }
+.stay-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 10px; padding: 8px 12px; background: var(--accent-soft); border-radius: 12px; }
+
+/* 首頁：可點選的日本地圖（SVG，47 都道府縣，8 大地區配色）＋旁邊的資訊面板 */
+.home-map { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.home-map .panel { margin: 0; }
+.jp-map { display: block; width: 100%; height: auto; max-height: 78vh; margin: 4px auto 6px; }
+.jp-map .pref { stroke: var(--map-line); stroke-width: 1; stroke-linejoin: round; cursor: pointer; opacity: .45; transition: opacity .15s, filter .15s; }
+.jp-map .pref.has { opacity: 1; }
+.jp-map .pref:hover, .jp-map .pref:focus-visible { opacity: .75; filter: brightness(.88); outline: none; }
+.jp-map .pref.has:hover, .jp-map .pref.has:focus-visible { opacity: 1; }
+.jp-map .pref:focus-visible { stroke: var(--ink); stroke-width: 2; }
+.jp-map .pref.sel { opacity: 1; filter: brightness(.82); }
+.jp-map .sel-outline { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; pointer-events: none; }
+.r-hokkaido { fill: var(--reg-hokkaido); background: var(--reg-hokkaido); } .r-tohoku { fill: var(--reg-tohoku); background: var(--reg-tohoku); }
+.r-kanto { fill: var(--reg-kanto); background: var(--reg-kanto); } .r-chubu { fill: var(--reg-chubu); background: var(--reg-chubu); }
+.r-kinki { fill: var(--reg-kinki); background: var(--reg-kinki); } .r-chugoku { fill: var(--reg-chugoku); background: var(--reg-chugoku); }
+.r-shikoku { fill: var(--reg-shikoku); background: var(--reg-shikoku); } .r-kyushu { fill: var(--reg-kyushu); background: var(--reg-kyushu); }
+.jp-map path.pref { background: none; }
+.jp-map .inset { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.jp-map .inset-label { font-size: 15px; fill: var(--ink-soft); }
+.jp-map .inset-outline { fill: none; stroke: var(--mute); stroke-width: 1.4; stroke-linejoin: round; pointer-events: none; } /* 框裡的小島描一圈，淡色時才看得見 */
+.jp-map .pref-label { font-size: 19px; font-weight: 700; fill: var(--ink); dominant-baseline: middle; cursor: pointer;
+  paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+.jp-map .pref-label.on { fill: var(--accent); }
+.jp-map .label-line { stroke: var(--ink); stroke-width: 1.2; opacity: .6; pointer-events: none; }
+.jp-map .label-dot { fill: var(--ink); pointer-events: none; }
+.map-hover { min-height: 1.6em; margin: 0; font-weight: 700; }
+.map-legend { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .85rem; }
+.map-legend li { display: flex; align-items: center; gap: 5px; }
+.map-legend .key { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.map-legend .key.faded { background: var(--reg-kanto); opacity: .45; }
+.attribution { margin: 2px 0 0; font-size: .75rem; }
+.selected-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--coin-soft); color: var(--coin-ink); border-radius: 999px; padding: 2px 6px 2px 14px; margin: 0 0 10px; }
+.chip-x { font: inherit; font-weight: 700; border: 0; background: none; color: inherit; cursor: pointer; width: 26px; height: 26px; border-radius: 50%; }
+.chip-x:hover { background: var(--coin); }
+.area-panel { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.area-card { border-top: 1px dashed var(--line); padding: 10px 0 6px; }
+.area-card:first-child { border-top: 0; }
+.area-card h3 { margin: 0 0 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.area-card h3 .badge { text-decoration: none; font-family: var(--sans); }
+.area-card p { margin: 4px 0; }
+.jp-map .pref-count { font-size: 15px; fill: var(--accent); }
+.map-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.map-head h2 { margin: 0; }
+.switch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.switch input { width: 18px; height: 18px; accent-color: var(--accent); }
+/* 縣市資訊卡：景點數、已查證／待查證、查證進度條 */
+.pref-cards { display: grid; gap: 10px; margin: 8px 0 12px; }
+.pref-card { display: grid; gap: 8px; padding: 14px 18px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; }
+.pref-card.pickable { cursor: pointer; }
+.pref-card.pickable:hover, .pref-card.pickable:focus-visible { background: var(--accent-soft); }
+.pref-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pref-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pref-card-nums { display: flex; gap: 14px; }
+.verify-bar { width: 100%; height: 10px; appearance: none; -webkit-appearance: none; border: 0; border-radius: 999px; background: var(--mute-soft); overflow: hidden; }
+.verify-bar::-webkit-progress-bar { background: var(--mute-soft); border-radius: 999px; }
+.verify-bar::-webkit-progress-value { background: var(--ok); border-radius: 999px; }
+.verify-bar::-moz-progress-bar { background: var(--ok); border-radius: 999px; }
+#nearby > h3 { margin-top: 22px; }
+.pick-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }   /* 新增景點預覽：附近景點右邊是收藏鈕 */
+.pick-list li .btn { flex: none; }   /* 計畫頁「其他推薦（距離較遠）」 */
+/* 縣市景點頁 */
+.pref-list { list-style: none; padding: 0; margin: 0; }
+.pref-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 0; border-top: 1px dashed var(--line); }
+.pref-list li:first-child { border-top: 0; }
+.pref-list .actions { margin: 0 0 0 auto; }
+/* 已查證景點頁（spot.html）的基本資料 */
+.spot-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0 0 8px; }
+.spot-facts dt { font-weight: 700; color: var(--ink-soft); }
+.spot-facts dd { margin: 0; }
+@media (max-width: 560px) { .spot-facts { grid-template-columns: 1fr; gap: 0; } .spot-facts dd { margin-bottom: 8px; } }
+/* 縣市景點頁：標題、說明、分組小標之間的間距（2026-12-01：分組小標原本貼著上一行） */
+.panel h2 + .small { margin: 0 0 16px; }
+.panel .small + h3, .pref-list + h3 { margin-top: 26px; }
+.panel h3 { margin-bottom: .3em; }
+.spot-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.spot-chip { font-size: .8rem; padding: 0 8px; border-radius: 999px; background: var(--mute-soft); color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .home-map { grid-template-columns: 1fr; }
+  .area-panel { position: static; max-height: none; }
+  .jp-map { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { .jp-map .pref { transition: none; } }
+.db-line { margin: 6px 0 0; }
+.db-line + .home-map { margin-top: 16px; }   /* 首頁：資料來源那行和下面的地圖面板之間要有距離（原本貼在一起） */
+/* 設定頁：旅遊資料庫清單 */
+.db-list { list-style: none; padding: 0; margin: 10px 0; }
+.db-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px;
+  border: 2px dashed var(--line); border-radius: 14px; padding: 8px 12px; margin: 6px 0; }
+.db-list li.on { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+.db-list .actions { margin: 0; }
+/* 旅遊行程列表 */
+.trip-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+.trip-card { display: flex; flex-direction: row; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 20px; background: var(--card);
+  box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.trip-card:hover { background: var(--accent-soft); }
+.trip-name { font-family: var(--round); font-size: 1.25rem; }
+.trip-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* 行程封面：像手冊封面，直式 2:3，帶一點相紙邊 */
+.trip-cover { flex: none; width: 96px; height: 144px; object-fit: cover; border-radius: 6px; border: 4px solid #fffdf6; box-shadow: 0 5px 10px rgba(74, 52, 38, .3); transform: rotate(-1.5deg); }
+.trip-card:hover .trip-cover { transform: rotate(0); }
+.trip-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.back-link { margin: 16px 0 0; }
+/* 聊天頁：左邊對話、右邊輸入與建議問題（手機上輸入在下面） */
+.chat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; margin-top: 12px; }
+.chat-layout .chat-log { margin: 0; min-height: 200px; }
+.chat-empty { border: 2px dashed var(--line); border-radius: 20px; padding: 24px; color: var(--ink-soft); }
+.chat-empty p { margin: 0 0 6px; }
+.chat-side { position: sticky; top: 12px; }
+.chat-side .chat-form { margin: 0; }
+.chat-side .chat-form textarea { min-height: 96px; }
+.chat-side .actions { flex-direction: column; align-items: stretch; }
+.chat-side .actions .btn-sm { text-align: left; white-space: normal; }
+@media (max-width: 760px) {
+  .chat-layout { grid-template-columns: 1fr; }
+  .chat-side { position: static; }
+}
+/* 行程頁問答：只看這天／全部 */
+.ask-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 8px; }
+.ask-head h2 { margin: 0; font-size: 1.3rem; }
+.seg { display: inline-flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { font: inherit; font-size: .88rem; font-weight: 700; border: 0; background: transparent; color: var(--ink-soft); padding: 4px 14px; cursor: pointer; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.ask-count { display: inline-block; min-width: 1.4em; margin-left: 6px; padding: 0 5px; border-radius: 999px; font-size: .75rem; line-height: 1.5;
+  background: var(--coin); color: var(--coin-ink-on); text-align: center; }
+.ask-day { text-decoration: none; margin-right: 4px; vertical-align: 1px; }
+.asking-now { margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; background: var(--coin-soft); color: var(--coin-ink); font-size: .9rem; }
+/* 行程頁：連到 AI 旅遊助手 */
+.ask-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+.ask-cta h2 { margin: 0 0 4px; }
+.ask-cta p { margin: 0; }
+/* AI 旅遊助手：針對行程的哪一天 */
+.day-picker { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 16px; margin: 0 0 12px; }
+.day-picker .picker-title { margin: 0 0 6px; font-weight: 700; }
+.day-picker select { margin: 0 0 8px; }
+.day-picker > .small { margin: 4px 0 0; }
+.picker-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.picker-chips button { font: inherit; font-size: .85rem; font-weight: 700; padding: 2px 12px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--line); background: transparent; color: var(--ink-soft); }
+.picker-chips button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.day-picker .asking-now { margin: 0; }
+.chat-side { max-height: calc(100vh - 24px); overflow: auto; } /* 右欄比畫面高時自己捲動，不會擋住下面的建議問題 */
+@media (max-width: 760px) { .chat-side { max-height: none; overflow: visible; } }
+
+/* ===== AI 旅遊助手（2026-11-23 改版：日系旅遊手帳 × AI 助理）===== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.chat-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; margin: 24px 0 0; }
+.chat-hero h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.eyebrow-small { margin: 0 0 2px; font-size: .75rem; letter-spacing: .08em; color: var(--accent); }
+.hero-note { margin: 8px 0 12px; }   /* 標題和說明靠近一點（8px），說明和下面的區塊隔 12px */
+.hero-note ~ .db-line { margin: 0 0 16px; }   /* 資料來源那行和旅程卡片之間要有 16px，和卡片到聊天區的距離一樣 */
+.tc-pill { display: inline-block; font-size: .8rem; font-weight: 700; padding: 2px 12px; border-radius: 999px; background: var(--mute-soft); color: var(--ink-soft); }
+/* 共用的卡片：米白、大圓角、細邊框、柔和陰影 */
+.trip-card-top, .pane { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 4px 14px rgba(74, 52, 38, .08); }
+.trip-card-top { padding: 14px 18px; margin: 0 0 16px; }
+.tc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.tc-label { margin: 0; font-size: .78rem; color: var(--ink-soft); }
+.tc-name { margin: 0; font-family: var(--round); font-size: 1.2rem; }
+.tc-select { margin: 2px 0 0; max-width: 100%; }
+.trip-card-top .picker-chips { margin: 10px 0 6px; gap: 8px; }
+.trip-card-top .picker-chips button { padding: 4px 16px; font-size: .9rem; background: var(--card); }
+.trip-card-top .picker-chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tc-note { margin: 0; }
+/* 下方 6:4：左邊回答、右邊提問 */
+.chat-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 16px; align-items: stretch; }
+.pane { display: flex; flex-direction: column; min-height: 0; height: clamp(480px, calc(100vh - 120px), 820px); padding: 14px 16px; }
+.pane-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; }
+.pane-head h2 { margin: 0; font-size: 1.15rem; }
+.pane-icon { color: var(--accent); }
+.pane-sub { margin: 0 0 8px; }
+.answers-pane .chat-log { flex: 1; overflow: auto; margin: 0; padding: 2px 4px 8px 0; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.chat-empty { border: 1px dashed var(--line); border-radius: 16px; padding: 18px; color: var(--ink-soft); }
+/* 問題與回答分開 */
+.q-card { align-self: flex-end; max-width: 88%; background: var(--accent-soft); color: var(--accent-text); border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-weight: 500; overflow-wrap: anywhere; }
+/* 行程封面頁：像一本手冊的封面，左側有書背的陰影；翻到內頁時有一點翻頁的動感 */
+.book-cover { display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 36px; align-items: center; margin: 22px 0; padding: 28px 30px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+.book-img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px 12px 12px 4px; border: 5px solid #fffdf6; border-left-width: 12px;
+  box-shadow: 8px 10px 18px rgba(74, 52, 38, .35), inset 6px 0 8px rgba(0, 0, 0, .12); }
+.book-info h2 { font-size: 1.7rem; margin: 4px 0 8px; }
+.book-info .btn { margin-top: 14px; }
+.page-turn { animation: page-in .4s ease-out; transform-origin: left center; }
+@keyframes page-in { from { opacity: 0; transform: perspective(900px) rotateY(-14deg) translateX(-12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .book-cover { grid-template-columns: 1fr; padding: 20px; gap: 22px; justify-items: center; text-align: center; } .book-img { max-width: 260px; } }
+@media (prefers-reduced-motion: reduce) { .page-turn { animation: none; } }
+
+/* 旅行足跡：每個地點一張卡，蓋章後出現朱紅印章 */
+.stamp-progress .meter { height: 12px; border-radius: 999px; background: var(--mute-soft); overflow: hidden; margin: 6px 0 8px; }
+.stamp-progress .meter span { display: block; height: 100%; background: var(--ok); border-radius: 999px; transition: width .3s; }
+.stamp-day { margin: 22px 0; }
+.stamp-day h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.stamp-card { display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 12px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
+.stamp-card h3 { margin: 4px 4px 0; font-size: 1.05rem; line-height: 1.4; }
+/* 間距：圖到名稱 12px、名稱和「景點・地區」貼在一起（4px）、下面的按鈕或星星隔 12px */
+.stamp-card > p.small:not(.stars-label) { margin: -4px 4px 4px; line-height: 1.5; }
+.stamp-card > p, .stamp-card > .btn, .stamp-card > .stars, .stamp-card > .text-btn { margin-left: 4px; margin-right: 4px; }
+.stamp-card > .btn { align-self: flex-start; } .stamp-card > .text-btn { align-self: flex-start; padding-left: 0; }
+.stamp-art { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; display: grid; place-items: center; background: var(--photo-place); filter: grayscale(.55); opacity: .85; }
+.stamp-art.stamp-restaurant, .stamp-art.stamp-event { background: var(--photo-activity); }
+.stamp-art.stamp-cafe { background: var(--coin-soft); }
+.stamp-card.done .stamp-art { filter: none; opacity: 1; }
+.stamp-icon { font-size: 2.6rem; }
+.stamp-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.stamp-seal { position: absolute; right: 8px; bottom: 6px; width: 62px; height: 62px; border-radius: 50%; display: grid; place-content: center; text-align: center; line-height: 1.1;
+  border: 3px double var(--accent); color: var(--accent); background: var(--card); transform: rotate(-14deg); font-family: var(--round); }
+.stamp-seal b { font-size: 1rem; } .stamp-seal small { font-size: .7rem; }
+.stars { display: flex; gap: 2px; }
+.stars-label { margin: 2px 4px -2px; }
+.star { font-size: 1.7rem; line-height: 1; padding: 2px; background: none; border: 0; cursor: pointer; color: var(--mute-soft); text-shadow: 0 0 0 var(--line); -webkit-text-stroke: 1px var(--line); transition: transform .1s; }
+.star:hover { transform: scale(1.15); }
+.star.on { color: var(--coin); -webkit-text-stroke: 1px var(--coin-ink); }
+@media (prefers-reduced-motion: reduce) { .stamp-progress .meter span { transition: none; } }
+
+/* 首頁：前往明信片的一句話 */
+.hero .hero-postcard { margin: 22px 0 0; font-size: .95rem; }   /* 要加 .hero 才贏得過 .hero p 的 margin；上方 22px 和段落到按鈕的距離一樣 */
+/* 明信片頁：左邊地區、右邊明信片；選一張後是可以翻面寫字的卡片 */
+.pc-layout { display: grid; grid-template-columns: 200px 1fr; gap: 24px; margin: 8px 0 24px; align-items: start; }
+.pc-side { position: sticky; top: 12px; padding: 14px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.pc-side-title { font-size: 1rem; margin: 0 0 8px; color: var(--ink-soft); }
+.pc-side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pc-side button { display: flex; justify-content: space-between; align-items: center; width: 100%; font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 12px; cursor: pointer;
+  color: var(--ink); background: transparent; border: 2px solid transparent; text-align: left; }
+.pc-side button:hover { background: var(--accent-soft); }
+.pc-side button.on { background: var(--accent); color: var(--accent-ink); }
+.pc-count { font-size: .8rem; font-weight: 400; opacity: .85; }
+.pc-main { min-width: 0; padding: 18px 20px 22px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.pc-main-title { font-size: 1.3rem; margin: 0 0 4px; }
+.pc-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.pc-thumb { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 8px 8px 10px; font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-radius: 14px; transition: transform .15s; }
+.pc-thumb:hover, .pc-thumb:focus-visible { transform: translateY(-3px); border-color: var(--accent); }
+.pc-thumb img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
+.pc-thumb span { font-family: var(--round); padding: 0 4px; }
+.back-link-btn { margin: 0 0 10px; padding-left: 0; }
+.pc-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: 14px 0 0; }
+.pc-dlmsg { margin: 6px 0 0; min-height: 1.4em; }
+/* 翻面的卡片：正面是圖，背面可以寫字 */
+.flip { perspective: 1200px; width: min(100%, 600px); margin: 0 auto; }
+.flip-inner { position: relative; aspect-ratio: 3 / 2; transition: transform .6s; transform-style: preserve-3d; }
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.flip-front { display: block; padding: 0; border: 0; background: var(--card); cursor: pointer; }
+.flip-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.flip-hint { position: absolute; right: 10px; bottom: 10px; padding: 3px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; color: var(--accent-ink); background: var(--accent); opacity: .92; }
+.flip-back { transform: rotateY(180deg); display: grid; grid-template-columns: 1fr 120px; gap: 14px; padding: 16px 16px 14px; background: #fffdf6; color: #4a3426; border: 1px solid var(--line);
+  background-image: repeating-linear-gradient(transparent 0, transparent 31px, #d9c9a8 31px, #d9c9a8 32px); }
+.back-msg { display: flex; flex-direction: column; min-height: 0; }
+.back-msg textarea { flex: 1; min-height: 0; resize: none; width: 100%; padding: 0 4px; font: inherit; font-family: var(--round); font-size: 1rem; line-height: 32px; color: #4a3426; background: transparent; border: 0; outline: 0; }
+.back-msg textarea:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.back-count { align-self: flex-end; color: #7a604b; background: #fffdf6; padding: 0 4px; }
+.back-side { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; border-left: 1px solid #d9c9a8; padding-left: 12px; }
+.back-stamp { width: 72px; height: 72px; padding: 4px; border: 2px dashed #b99d6f; background: #fffdf6; }
+.back-stamp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 720px) {
+  .pc-layout { grid-template-columns: 1fr; gap: 14px; }
+  .pc-side { position: static; } .pc-side ul { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .flip-back { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: 12px; } .back-side { flex-direction: row; border-left: 0; padding-left: 0; align-items: center; } .back-stamp { width: 52px; height: 52px; }
+  .back-msg textarea { font-size: .9rem; line-height: 28px; } .flip-back { background-image: repeating-linear-gradient(transparent 0, transparent 27px, #d9c9a8 27px, #d9c9a8 28px); }
+}
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } .pc-thumb { transition: none; } }
+
+/* AI 旅遊助手頭像：每則回答左邊一個圓形頭像（圖來自 圖片/style/參考圖 的角色設定圖，裁出臉的部分） */
+.bot-row { display: flex; align-items: flex-start; gap: 10px; }
+.bot-row > .answer-card { flex: 1; min-width: 0; }
+.avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); background: var(--card); box-shadow: var(--shadow); }
+.avatar-lg { width: 96px; height: 96px; display: block; margin: 0 auto 10px; }
+.answer-card { background: var(--card); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: 12px 14px; overflow-wrap: anywhere; }
+.answer-card.muted { background: var(--mute-soft); border-color: transparent; }
+.answer-card p { margin: 0 0 8px; }
+.ans-conclusion { font-weight: 700; font-size: 1.05rem; line-height: 1.6; white-space: pre-wrap; }
+.ans-detail { white-space: pre-wrap; color: var(--ink); }
+.ans-label { margin: 0 0 6px; font-weight: 700; font-size: .9rem; }
+.ans-transport { background: var(--mute-soft); border-radius: 14px; padding: 10px 12px; margin: 8px 0; }
+.tr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 4px 0; }
+.tr-mode { font-size: .78rem; font-weight: 700; padding: 0 10px; border-radius: 999px; }
+.tr-mode.walk { background: var(--ok-soft); color: var(--ok); }
+.tr-mode.ride { background: var(--accent-soft); color: var(--accent-text); }
+.tr-route { font-weight: 700; }
+.tr-time { margin-left: auto; font-weight: 700; color: var(--accent); }
+.tr-memo { flex-basis: 100%; margin: 0; }
+.ans-transport > .small { margin: 4px 0 0; }
+.ans-notes { list-style: none; padding: 0; margin: 8px 0; font-size: .88rem; color: var(--ink-soft); }
+.ans-notes li { padding-left: 1.4em; position: relative; margin: 2px 0; }
+.ans-notes li::before { content: "ⓘ"; position: absolute; left: 0; color: var(--accent); }
+.ans-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 12px; border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 8px; }
+.ans-sources { flex: 1; font-size: .78rem; color: var(--ink-soft); }
+.ans-sources-title { margin: 0 0 2px; font-weight: 700; }
+.ans-sources .src-row { margin: 2px 0; scroll-margin-top: 12px; }
+.ans-sources .src-row:target { background: var(--accent-soft); border-radius: 6px; }
+.src-date { color: var(--ink-soft); }
+.ans-ok { font-size: .72rem; }
+.ans-follow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+/* 快速提問：精簡的一列一題 */
+.quick-list { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px; min-height: 0; padding-right: 2px; }
+.quick-q { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: .9rem;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); padding: 9px 12px; cursor: pointer; }
+.quick-q:hover { border-color: var(--accent); background: var(--accent-soft); }
+.quick-q span { color: var(--accent); font-size: .85rem; }
+.quick-q.small-q { width: auto; padding: 4px 10px; font-size: .82rem; }
+.quick-q:disabled { opacity: .5; cursor: not-allowed; }
+/* 輸入框固定在右側面板下方 */
+.ask-form { margin-top: 10px; }
+.ask-form textarea { display: block; width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; resize: vertical; min-height: 84px; }
+.ask-form textarea:focus-visible { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.ask-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.send-btn { padding: 6px 18px; }
+.text-btn { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px; }
+.text-btn:hover { color: var(--accent); }
+/* 載入中動畫 */
+.answer-card.loading { color: var(--ink-soft); display: flex; align-items: center; gap: 10px; }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: dot 1.2s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .dots i { animation: none; opacity: .7; } }
+/* 手機：單欄，提問區在回答下面 */
+@media (max-width: 760px) {
+  .chat-grid { grid-template-columns: 1fr; }
+  .pane { height: auto; }
+  .answers-pane .chat-log { max-height: 65vh; }
+  .quick-list { flex: none; }
+  .q-card { max-width: 100%; }
+}

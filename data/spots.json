@@ -1,0 +1,354 @@
+[
+  {
+    "name": "八坂神社",
+    "query": "八坂神社, 京都市",
+    "region": "日本・京都",
+    "tags": [],
+    "appearances": [
+      {
+        "plan": "kyoto-kimono-experience",
+        "role": "center"
+      }
+    ]
+  },
+  {
+    "name": "仁和寺",
+    "query": "仁和寺, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-kinkakuji",
+        "role": "nearby",
+        "reason": "御室櫻與五重塔的寺院，園區大、遊客相對少，適合想慢慢逛的人。"
+      }
+    ]
+  },
+  {
+    "name": "北野天滿宮",
+    "query": "北野天満宮, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "nature"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-kinkakuji",
+        "role": "nearby",
+        "reason": "祭祀學問之神的神社，梅花和楓葉季都很美，也是京都學子的考前參拜地。"
+      }
+    ]
+  },
+  {
+    "name": "伏見稻荷大社",
+    "query": "伏見稲荷大社, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-fushimi-inari",
+        "role": "center"
+      },
+      {
+        "plan": "kyoto-nishiki-market",
+        "role": "nearby",
+        "reason": "千本鳥居是京都最熱門的景點，但離市中心有段距離，需要另外安排半天。"
+      }
+    ]
+  },
+  {
+    "name": "先斗町",
+    "query": "先斗町, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "food",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-nishiki-market",
+        "role": "nearby",
+        "reason": "狹長的石板巷弄擠滿餐廳，晚上燈籠亮起來很有京都味，適合接在市場後吃晚餐。"
+      }
+    ]
+  },
+  {
+    "name": "京都御苑",
+    "query": "京都御苑, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "nature"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-nishiki-market",
+        "role": "nearby",
+        "reason": "逛完熱鬧的市場後，想找個安靜的大草地和樹林散步，這裡是最近的選擇。"
+      }
+    ]
+  },
+  {
+    "name": "東福寺",
+    "query": "東福寺, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "nature",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-fushimi-inari",
+        "role": "nearby",
+        "reason": "京都賞楓名所，通天橋一帶的紅葉非常出名，離稻荷站只有一站電車。"
+      }
+    ]
+  },
+  {
+    "name": "花見小路",
+    "query": "花見小路, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-kimono-experience",
+        "role": "nearby",
+        "reason": "祇園的核心街道，木造町家與燈籠很有氣氛，離八坂神社很近。"
+      }
+    ]
+  },
+  {
+    "name": "金閣寺",
+    "query": "金閣寺, 京都市",
+    "region": "日本・京都",
+    "tags": [],
+    "appearances": [
+      {
+        "plan": "kyoto-kinkakuji",
+        "role": "center"
+      }
+    ]
+  },
+  {
+    "name": "泉涌寺",
+    "query": "泉涌寺, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "nature"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-fushimi-inari",
+        "role": "nearby",
+        "reason": "皇室的菩提寺，環境清幽，適合想避開人潮、安靜走走的人。"
+      }
+    ]
+  },
+  {
+    "name": "高台寺",
+    "query": "高台寺, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "nature",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-kimono-experience",
+        "role": "nearby",
+        "reason": "庭園與竹林很適合拍照，路上有不少抹茶甜點店可以休息。"
+      }
+    ]
+  },
+  {
+    "name": "清水寺",
+    "query": "清水寺, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-fushimi-inari",
+        "role": "nearby",
+        "reason": "京都最經典的寺院之一，視野好，但在東山區，需要搭車前往。"
+      },
+      {
+        "plan": "kyoto-kimono-experience",
+        "role": "nearby",
+        "reason": "舞台上的視野是京都名景之一，穿和服拍照特別好看。"
+      }
+    ]
+  },
+  {
+    "name": "渡月橋",
+    "query": "渡月橋, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "nature",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-kinkakuji",
+        "role": "nearby",
+        "reason": "嵐山的招牌景點，景色很好但離金閣寺有段距離，適合另外排一天。"
+      }
+    ]
+  },
+  {
+    "name": "錦天滿宮",
+    "query": "錦天満宮, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-nishiki-market",
+        "role": "nearby",
+        "reason": "就在市場東端，參拜完可以順便用境內的名水，拍照也有特色。"
+      }
+    ]
+  },
+  {
+    "name": "錦市場",
+    "query": "錦市場, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "food",
+      "shopping"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-kimono-experience",
+        "role": "nearby",
+        "reason": "結束拍照後想吃點東西，往西走一小段就是京都的廚房。"
+      },
+      {
+        "plan": "kyoto-nishiki-market",
+        "role": "center"
+      }
+    ]
+  },
+  {
+    "name": "龍安寺",
+    "query": "龍安寺, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture",
+      "nature"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-kinkakuji",
+        "role": "nearby",
+        "reason": "以枯山水石庭聞名，安靜坐著發呆的感覺和金閣寺的熱鬧很不一樣。"
+      }
+    ]
+  },
+  {
+    "name": "藤森神社",
+    "query": "藤森神社, 京都市",
+    "region": "日本・京都",
+    "tags": [
+      "culture"
+    ],
+    "appearances": [
+      {
+        "plan": "kyoto-fushimi-inari",
+        "role": "nearby",
+        "reason": "以賽馬與繡球花聞名的小神社，人少安靜，適合順路參拜。"
+      }
+    ]
+  },
+  {
+    "name": "江之島",
+    "query": "江の島, 藤沢市",
+    "region": "日本・鎌倉",
+    "tags": [],
+    "appearances": [
+      {
+        "plan": "kamakura-enoshima",
+        "role": "center"
+      }
+    ]
+  },
+  {
+    "name": "江島神社",
+    "query": "江島神社, 藤沢市",
+    "region": "日本・鎌倉",
+    "tags": [
+      "culture",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kamakura-enoshima",
+        "role": "nearby",
+        "reason": "照片裡老街盡頭的石階往上走就會到，順著劇中場景的動線一路逛上去最自然，也是島上最主要的參拜點。"
+      }
+    ]
+  },
+  {
+    "name": "稚兒之淵",
+    "query": "稚児ヶ淵, 藤沢市",
+    "region": "日本・鎌倉",
+    "tags": [
+      "nature",
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kamakura-enoshima",
+        "role": "nearby",
+        "reason": "在島的最深處，是一片面海的岩岸，和照片一樣能拍到開闊的海景，延續劇中海邊的氛圍。"
+      }
+    ]
+  },
+  {
+    "name": "鎌倉高校前站",
+    "query": "鎌倉高校前駅, 鎌倉市",
+    "region": "日本・鎌倉",
+    "tags": [
+      "photo"
+    ],
+    "appearances": [
+      {
+        "plan": "kamakura-enoshima",
+        "role": "nearby",
+        "reason": "江之電沿線正對著海的小車站，想多收集幾張鎌倉海邊的照片，很適合回程時順路下車走走。"
+      }
+    ]
+  },
+  {
+    "name": "鶴岡八幡宮",
+    "query": "鶴岡八幡宮, 鎌倉市",
+    "region": "日本・鎌倉",
+    "tags": [
+      "culture",
+      "shopping"
+    ],
+    "appearances": [
+      {
+        "plan": "kamakura-enoshima",
+        "role": "nearby",
+        "reason": "鎌倉市區最具代表性的神社，前面還有熱鬧的參道，但離江之島有段距離，適合另外排一天鎌倉市區。"
+      }
+    ]
+  }
+]

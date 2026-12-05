@@ -1,0 +1,43 @@
+# 系統與工具
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.claude/
+.obsidian/
+.env
+.env.*
+
+# 打包出來的 ZIP（可由 npm run pack 重建）
+exports/
+
+# 舊作業、待刪檔案
+_封存/
+inbox/
+
+# 影片與簡報製作素材、配音
+影片素材/
+vocal/
+wandernote-groq-screenshots/
+*.zip
+*.mp4
+*.docx
+*.srt
+
+# 截圖
+螢幕擷取畫面*.png
+設定.png
+10-1-nav-bar.jpg
+
+# 圖片生成區：作品與試作檔很大，只留說明、風格設定、生成指令、行程圖片
+圖片/png/
+圖片/notes/
+
+# 收藏庫：AI 生成的大圖與暫存
+travel-spots-dataset/assets/AI/
+travel-spots-dataset/inbox/
+travel-spots-dataset/raw/
+travel-spots-dataset/slides/
+
+# 公開倉庫不放：期末報告
+docs/
