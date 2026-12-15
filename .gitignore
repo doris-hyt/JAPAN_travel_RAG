@@ -46,3 +46,6 @@ docs/*
 !docs/網站使用.md
 !docs/資料集建置.md
 !docs/規格文件.md
+
+# 範例資料包：只留在本機，不推上 GitHub（ZIP 已被上面的 *.zip 擋住）
+範例資料包/
