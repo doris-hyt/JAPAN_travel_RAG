@@ -12,6 +12,9 @@ import { stampDays, cleanRec, progress, shortDate, onlyWithImages } from '../ass
 import { prepare, buildMessages, checkAnswer, reminders, sourceCards, suggestions, NO_DATA, normalizeCitations, tripTable, TRIP_NOTE, fixNames, knownNames, transportLines, routeLine, scrubSources, unknownFields, tripDays, prepareForDay, tripRows, unsupportedClaims, listedNames, guessCitations, finalizeAnswer } from '../assets/js/chat.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/rag/chunks.json', import.meta.url), 'utf8'));
+const TRIP_ID = 'trip-jp-5d4n-tokyo-kamakura-202611';
+// 測試只看 5 天 4 夜這一趟：收藏庫之後多排別的行程（例如 4 天 3 夜草案）不會讓測試壞掉
+data.chunks = data.chunks.filter((c) => c.type !== 'trip' || c.trip === TRIP_ID);
 const index = buildIndex(data.chunks);
 let fail = 0; let n = 0;
 const ok = (cond, label) => { n++; if (cond) console.log(`✓ ${label}`); else { fail++; console.log(`✗ ${label}`); } };

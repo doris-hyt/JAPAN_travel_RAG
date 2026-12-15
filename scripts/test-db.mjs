@@ -5,13 +5,15 @@ import { listTrips } from '../assets/js/chat.js';
 import { zipFiles, unzip } from '../assets/js/zip.js';
 
 const doc = JSON.parse(readFileSync(new URL('../data/rag/chunks.json', import.meta.url), 'utf8'));
+const tid = 'trip-jp-5d4n-tokyo-kamakura-202611';
+// 測試只看 5 天 4 夜這一趟：收藏庫之後多排別的行程（例如 4 天 3 夜草案）不會讓測試壞掉
+doc.chunks = doc.chunks.filter((c) => c.type !== 'trip' || c.trip === tid);
 const enc = new TextEncoder();
 let fail = 0; let n = 0;
 const ok = (cond, label) => { n++; if (cond) console.log(`✓ ${label}`); else { fail++; console.log(`✗ ${label}`); } };
 const rejects = async (bytes, re, label) => {
   try { await readDbZip(bytes); ok(false, `${label}（應該被擋下卻通過了）`); } catch (e) { ok(re.test(e.message), `${label}：「${e.message}」`); }
 };
-const tid = 'trip-jp-5d4n-tokyo-kamakura-202611';
 
 // 1. 景點包：行程以外的全部；打包後讀回來，內容完全一樣
 const spots = spotsDoc(doc);

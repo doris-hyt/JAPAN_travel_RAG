@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { buildIndex, search, hasAnswer, findRoute, isTransportQuestion } from '../assets/js/rag.js';
 
 const data = JSON.parse(readFileSync(fileURLToPath(new URL('../data/rag/chunks.json', import.meta.url)), 'utf8'));
+const TRIP_ID = 'trip-jp-5d4n-tokyo-kamakura-202611';
+// 測試只看 5 天 4 夜這一趟：收藏庫之後多排別的行程（例如 4 天 3 夜草案）不會讓測試壞掉
+data.chunks = data.chunks.filter((c) => c.type !== 'trip' || c.trip === TRIP_ID);
 const index = buildIndex(data.chunks);
 let bad = 0;
 const fail = (m) => { bad++; console.log(`✗ ${m}`); };
